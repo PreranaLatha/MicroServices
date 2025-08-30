@@ -1,0 +1,13 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: CONFIG-SERVER
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/PreranaLatha/Microservices-ConfigServer
+          clone-on-start: true
+      import: configserver:http://localhost:8085

@@ -1,0 +1,34 @@
+server:
+  port: 8084   # API Gateway will run on 8084
+
+spring:
+  application:
+    name: APIGATEWAY   # Must match what you see in Eureka
+
+  cloud:
+    gateway:
+      routes:
+        # Route for USER SERVICE
+        - id: user-service
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/users/**
+
+        # Route for HOTEL SERVICE
+        - id: hotel-service
+          uri: lb://HOTELSERVICE
+          predicates:
+            - Path=/hotels/**
+
+        # Route for RATING SERVICE
+        - id: rating-service
+          uri: lb://RATINGSERVICE
+          predicates:
+            - Path=/ratings/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
